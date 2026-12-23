@@ -109,7 +109,7 @@ function postcards(el,job){
     if(!el.isConnected)return
     if(failed.size===cards.length){
       pager.hidden=true
-      $('.wallCopy h2',el).textContent='view-reel'
+      $('.wallCopy h2',el).textContent='reel-view'
       $('.wallCopy p',el).textContent='审核完成后，可以点击关键帧回看原片，逐一核对景点。'
       $('.geo',el).textContent=''
       $('.credits',el).replaceChildren()
@@ -125,7 +125,7 @@ function postcards(el,job){
   }
   pause.onclick=()=>{paused=!paused;auto()}
   $$('[data-step]',el).forEach(b=>b.onclick=()=>move(Number(b.dataset.step)))
-  $('.wallCopy h2',el).textContent='view-reel'
+  $('.wallCopy h2',el).textContent='reel-view'
   $('.wallCopy p',el).textContent='正在打开景点画册…'
   pager.hidden=true
   move(0)

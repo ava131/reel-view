@@ -1,14 +1,14 @@
-# view-reel
+# reel-view
 
-粘贴公开的 Instagram Reel 链接或选择本地视频，一次核对多个景点。view-reel 使用千问 VL 或 Gemini 分析画面，把关键帧、时间段、参考图和判断理由放在一起，方便人工复核。
+粘贴公开的 Instagram Reel 链接或选择本地视频，一次核对多个景点。reel-view 使用千问 VL 或 Gemini 分析画面，把关键帧、时间段、参考图和判断理由放在一起，方便人工复核。
 
 ## 本机启动
 
 以下命令适用于 macOS 和 Linux。需要 Python 3.12、Node.js 20+ 和 npm。读取 Reel 链接还需要安装 Google Chrome。
 
 ```sh
-git clone https://github.com/ava131/view-reel.git
-cd view-reel
+git clone https://github.com/ava131/reel-view.git
+cd reel-view
 npm ci --ignore-scripts
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r backend/requirements.lock
