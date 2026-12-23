@@ -1,5 +1,5 @@
 {
-  "name": "reel-landmark-audit",
+  "name": "view-reel",
   "private": true,
   "dependencies": { "playwright-core": "1.62.1" }
 }
