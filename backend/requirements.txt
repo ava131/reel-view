@@ -1,0 +1,8 @@
+fastapi>=0.121,<1
+uvicorn>=0.35,<1
+python-multipart>=0.0.20,<1
+python-dotenv>=1.1,<2
+httpx>=0.28,<1
+av>=16,<19
+Pillow>=11.3,<14
+pytest>=8,<10

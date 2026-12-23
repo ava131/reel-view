@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>景迹 · Reel 景点审核</title>
+<link rel="icon" href="/assets/logo.svg"><link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/photos.js"></script>
+<script defer src="/assets/postcards.js"></script>
+<script defer src="/assets/review.js"></script>
+<script defer src="/assets/app.js"></script>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="#new"><img src="/assets/logo.svg" alt="" width="38" height="38">景迹<span>Reel 景点审核</span></a>
+<nav><a href="#new" data-page="new"><i data-i="grid"></i>审核工作台</a><a href="#history" data-page="history"><i data-i="history"></i>审核记录</a></nav>
+<div class="tools"><button id="service" type="button"><b></b><span>连接中</span></button><button class="icon" id="settings" title="服务设置" aria-label="服务设置"><i data-i="settings"></i></button></div>
+</div></header>
+<main class="wrap">
+<section id="new">
+<div class="title"><div><h1>新建审核</h1><small>识别视频中的景点，对照关键帧与实景照片，辅助人工审核。</small></div><button class="link" id="help"><i data-i="help"></i>使用指南</button></div>
+<form id="create">
+<div class="columns">
+<article>
+<div class="cardtitle sourcehead"><h2><i data-i="film"></i>视频来源</h2>
+<select id="provider" aria-label="识别模型" title="选择本次审核使用的模型" required></select></div>
+<div class="sources"><button type="button" id="linkTab" aria-pressed="true"><i data-i="link"></i>Reel 链接</button><button type="button" id="fileTab" aria-pressed="false"><i data-i="film"></i>本地视频</button></div>
+<div id="linkPane">
+<div class="scene"><span class="upload"><i data-i="link"></i></span><strong>粘贴 Instagram Reel 链接</strong>
+<small>自动读取公开视频画面，无需上传文件</small></div>
+<label class="field">Reel 链接 <em>*</em>
+<div class="inputicon"><i data-i="link"></i><input id="url" type="url" required pattern="https://.+" placeholder="https://www.instagram.com/reel/..." maxlength="1024"></div></label>
+</div>
+<div id="filePane" hidden><input hidden type="file" id="video" accept=".mp4,.webm,video/mp4,video/webm">
+<button type="button" id="drop">
+<span class="upload"><i data-i="upload"></i></span>
+<strong><em>点击上传</em> 或拖拽视频至此</strong>
+<small id="limits">支持 MP4、WebM</small>
+</button>
+<div id="preview" hidden><video id="player" controls playsinline preload="metadata"></video>
+<div class="row"><div><strong id="filename"></strong><small id="info"></small></div><button type="button" class="icon" id="remove" title="移除视频"><i data-i="trash"></i></button></div></div>
+</div>
+<fieldset><legend>采样模式</legend>
+<div class="modes">
+<label><input type="radio" name="fps" value="5" checked><span><i data-i="stack"></i>标准 <small>5 FPS</small><b></b></span></label>
+<label><input type="radio" name="fps" value="10"><span><i data-i="focus"></i>精细 <small>10 FPS</small><b></b></span></label>
+</div><div class="hint" id="fpsnote"></div></fieldset>
+</article>
+<article>
+<div class="cardtitle"><h2><i data-i="pin"></i>目标景点</h2><small id="count">1 / 10</small></div>
+<div class="photoIntro"><div class="row"><strong>千问联网找图</strong><button type="button" class="secondary" id="fill">一键配图</button></div>
+<small>一键配图按景点和角度选参考图，等待页另用高清画册。选「游客实拍」可同时查抖音、小红书原帖。搜图单独计费，后端不保存网络图片。</small></div>
+<div id="targets"></div>
+<button class="add" type="button" id="add"><i data-i="plus"></i>添加景点</button>
+</article>
+</div>
+<article class="confirm">
+<div><strong id="selection"></strong>
+<small><i data-i="shield"></i><span id="privacy"></span></small></div>
+<button class="primary" id="start" type="submit"><i data-i="play"></i>开始审核</button>
+</article>
+</form></section>
+<section id="history" hidden>
+<div class="title"><div class="row"><h1>审核记录</h1><small id="historyCount"></small></div><a href="#new" class="primary"><i data-i="plus"></i>新建审核</a></div>
+<article><div class="inputicon"><i data-i="search"></i><input id="search" type="search" placeholder="搜索视频文件名或景点"></div><div id="list"></div></article>
+</section>
+<section id="detail" hidden></section>
+</main>
+<dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><button id="close" class="icon" aria-label="关闭"><i data-i="x"></i></button></div><div id="content"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<template id="landmark">
+<div class="target">
+<div class="row targettitle"><strong>景点 <span></span></strong><button type="button" class="icon del" title="删除景点"><i data-i="trash"></i></button></div>
+<div class="pair">
+<label>景点名称 <em>*</em><input name="name" required placeholder="例如，七十二奇楼" maxlength="120"></label>
+<label>城市 / 国家<input name="location" placeholder="例如，湖南张家界" maxlength="160"></label>
+</div>
+<div class="online"></div>
+<details class="extras"><summary>补充特征、别名或本地参考图</summary>
+<label class="field">别名 <span>（选填）</span><input name="aliases" placeholder="多个别名用逗号分隔" maxlength="480"></label>
+<label class="field">辨识特征 <span>（选填）</span><textarea name="criteria" placeholder="描述建筑外观、标志物等可辨识的特征" maxlength="600"></textarea></label>
+<div class="field">上传本地参考图 <span>（选填）</span></div>
+<div class="refs"><input type="file" hidden multiple accept="image/jpeg,image/webp,image/png"><button class="pick" type="button" title="上传参考图"><i data-i="image"></i></button><small>最多 5 张，每张不超过 5 MB<br>提供多角度参考图可减少误识别</small></div>
+</details>
+</div>
+</template>
+</body></html>
